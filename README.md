@@ -1,31 +1,37 @@
 
-# Enterprise AWS Networking using Terraform
+# Project 02 - Enterprise EC2 and Auto Scaling
 
 ## Objective
 
-Provision enterprise-style AWS networking infrastructure
-using Terraform.
+Build a highly available AWS application hosting environment.
 
 ## AWS Services
 
-- Amazon VPC
-- Public and Private Subnets
-- Internet Gateway
-- NAT Gateway
-- Elastic IP
-- Route Tables
+- Amazon EC2
+- Application Load Balancer
+- Auto Scaling Group
+- Launch Template
+- IAM
+- Systems Manager
+- CloudWatch
 - Security Groups
-- Network ACL
-- S3 Gateway VPC Endpoint
+- Elastic Load Balancing
+
+## Existing Infrastructure
+
+Reuses Project 01 Enterprise VPC.
 
 ## Architecture
 
-- Region: us-east-1
+- Region: ap-south-1
 - Availability Zones: 2
-- VPC CIDR: 10.0.0.0/16
 - Public Subnets: 2
 - Private Subnets: 2
-- NAT Gateways: 1 (development lab)
+- ALB: Internet-facing
+- EC2: Private
+- Minimum instances: 2
+- Maximum instances: 4
+- Application: Nginx
 
 ## Deployment
 
@@ -33,8 +39,8 @@ using Terraform.
 terraform init
 terraform fmt -recursive
 terraform validate
-terraform plan
-terraform apply
+terraform plan -out=tfplan
+terraform apply tfplan
 ```
 
 ## Verification
@@ -50,16 +56,3 @@ terraform show
 ```bash
 terraform destroy
 ```
-
-## Learning Objectives
-
-- Terraform lifecycle
-- AWS networking
-- CIDR addressing
-- Subnet architecture
-- Routing
-- Internet Gateway
-- NAT Gateway
-- Security Groups
-- Network ACL
-- VPC Endpoints

@@ -5,51 +5,54 @@ output "aws_account_id" {
 }
 
 output "vpc_id" {
-  description = "VPC ID"
-  value       = aws_vpc.main.id
+  description = "Existing Project 1 VPC"
+  value       = data.aws_vpc.main.id
 }
 
-output "vpc_cidr" {
-  description = "VPC CIDR"
-  value       = aws_vpc.main.cidr_block
+output "ami_id" {
+  description = "Amazon Linux 2023 AMI"
+  value       = local.ami_id
+  sensitive   = true
 }
 
-output "public_subnet_ids" {
-  description = "Public subnet IDs"
-  value = {
-    for key, subnet in aws_subnet.public :
-    key => subnet.id
-  }
+output "alb_dns_name" {
+  description = "Application Load Balancer DNS"
+  value       = aws_lb.main.dns_name
+}
+
+output "alb_url" {
+  description = "Application URL"
+  value       = "http://${aws_lb.main.dns_name}"
+}
+
+output "alb_arn" {
+  value = aws_lb.main.arn
+}
+
+output "target_group_arn" {
+  value = aws_lb_target_group.app.arn
+}
+
+output "autoscaling_group_name" {
+  value = aws_autoscaling_group.app.name
+}
+
+output "launch_template_id" {
+  value = aws_launch_template.app.id
+}
+
+output "alb_security_group_id" {
+  value = aws_security_group.alb.id
+}
+
+output "ec2_security_group_id" {
+  value = aws_security_group.ec2.id
 }
 
 output "private_subnet_ids" {
-  description = "Private subnet IDs"
-  value = {
-    for key, subnet in aws_subnet.private :
-    key => subnet.id
-  }
+  value = local.private_subnet_ids
 }
 
-output "internet_gateway_id" {
-  value = aws_internet_gateway.main.id
-}
-
-output "nat_gateway_id" {
-  value = try(aws_nat_gateway.main[0].id, null)
-}
-
-output "public_route_table_id" {
-  value = aws_route_table.public.id
-}
-
-output "private_route_table_id" {
-  value = aws_route_table.private.id
-}
-
-output "private_workload_security_group_id" {
-  value = aws_security_group.private_workload.id
-}
-
-output "s3_endpoint_id" {
-  value = try(aws_vpc_endpoint.s3[0].id, null)
+output "public_subnet_ids" {
+  value = local.public_subnet_ids
 }

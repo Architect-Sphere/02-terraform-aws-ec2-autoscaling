@@ -1,20 +1,18 @@
 
 aws_region   = "us-east-1"
-project_name = "enterprise-network"
+project_name = "enterprise-ec2"
 environment  = "dev"
 
-vpc_cidr = "10.0.0.0/16"
+vpc_project_tag = "enterprise-network"
 
-public_subnet_cidrs = [
-  "10.0.1.0/24",
-  "10.0.2.0/24"
-]
+instance_type = "t3.micro"
 
-private_subnet_cidrs = [
-  "10.0.11.0/24",
-  "10.0.12.0/24"
-]
+min_size         = 2
+desired_capacity = 2
+max_size         = 4
 
-enable_nat_gateway = true
+target_cpu_utilization = 50
 
-enable_s3_endpoint = true
+health_check_grace_period = 180
+
+allowed_http_cidr = "0.0.0.0/0"

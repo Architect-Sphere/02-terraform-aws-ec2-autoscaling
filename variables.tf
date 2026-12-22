@@ -23,6 +23,54 @@ variable "vpc_cidr" {
   default     = "10.0.0.0/16"
 }
 
+variable "vpc_project_tag" {
+  description = "Project 1 VPC project tag"
+  type        = string
+  default     = "enterprise-network"
+}
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "min_size" {
+  description = "Minimum ASG instances"
+  type        = number
+  default     = 2
+}
+
+variable "desired_capacity" {
+  description = "Desired ASG instances"
+  type        = number
+  default     = 2
+}
+
+variable "max_size" {
+  description = "Maximum ASG instances"
+  type        = number
+  default     = 4
+}
+
+variable "target_cpu_utilization" {
+  description = "Target average CPU utilization"
+  type        = number
+  default     = 50
+}
+
+variable "health_check_grace_period" {
+  description = "ASG health check grace period"
+  type        = number
+  default     = 180
+}
+
+variable "allowed_http_cidr" {
+  description = "Public clients allowed to access the demo ALB"
+  type        = string
+  default     = "0.0.0.0/0"
+}
+
 variable "public_subnet_cidrs" {
   description = "Public subnet CIDRs"
   type        = list(string)
