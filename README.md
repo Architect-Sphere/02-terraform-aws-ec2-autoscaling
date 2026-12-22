@@ -23,7 +23,7 @@ Reuses Project 01 Enterprise VPC.
 
 ## Architecture
 
-- Region: ap-south-1
+- Region: us-east-1
 - Availability Zones: 2
 - Public Subnets: 2
 - Private Subnets: 2
